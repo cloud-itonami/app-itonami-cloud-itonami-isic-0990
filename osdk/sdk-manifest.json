@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-099-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0990",
+  "ontologySha256": "fdbde05e0a2bcef94811e9f43b4bd3e4c0e8e56b99af12b74e855bbc8a77af06",
+  "ontologyMetadataSha256": "446d75c47ab00330dbcfbdf97ff715afaf75f1113f72103b5a98d3a28b8ff2c2",
+  "sdkTreeSha256": "cc3141d534236b8c107e1bca5a26c4fffb1d8333c2a8280cd87dcafaa282d28b",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ca7f7dc5af95c1e2366889470cece1914d5149dd54c302c191cbb23cf31ef383"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "54e0e730dfeeca91ba43d8cd5313e0de89f2ac24b48f4925465e64663330b3e4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5d40be10da0cf8dc127443f871c286b538b7e658c46b12c9fc85be09cd8327eb"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorGate.ts",
+      "sha256": "2144578a4ef044edaf154b91f354629136d93ed87ea2dbc732db9965a9994d2e"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeServiceOrder.ts",
+      "sha256": "a034f8ff8a9c3398ba31c67b54a74c9411781289fe83feb87d829ac2c7f4ea00"
+    },
+    {
+      "path": "sdk/ontology/actions/logSafetyIncident.ts",
+      "sha256": "2fdd78eb38ef7ecbbe7acb09f75c617a91c5f18ef7eec3032129d5f5e00cc3f2"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCrewTeam.ts",
+      "sha256": "73750e1944a5a6703527d6834fd623429fc465c0976d53dcb661cd1ef185ac8c"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleCrewDispatch.ts",
+      "sha256": "85717531a84f6ca049b0f50282bbfb532fd8fc08300495b087f0b8595440d7e4"
+    },
+    {
+      "path": "sdk/ontology/actions/updateLogisticsStatus.ts",
+      "sha256": "c61508a9164bb35b20bbdd867554d6fdeea660242b9cb828642339ea5928755f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "31bc5ad9ad29cf1b38999c6aa446554a445d684c58d72196d49b13c76690a368"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0d8f7c46e7bccf65f526c96491fc20913915c5693472014ba57a76f9aebaf1d2"
+    },
+    {
+      "path": "sdk/ontology/objects/CrewDispatch.ts",
+      "sha256": "4b173cfbd3dc171ea210f5c38411adecfe5bcb28c40bbefc767faa15ec24b083"
+    },
+    {
+      "path": "sdk/ontology/objects/CrewTeam.ts",
+      "sha256": "4b77fd306aea9f67895dbb8ad9772cd9bf1a5ead9a148f53ac675c6698c0c06b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGate.ts",
+      "sha256": "f2e8407adc0d738be0ea50eb9670d2857a578d6f5f94ba250a2e081aedf4d9b0"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyIncident.ts",
+      "sha256": "fa05ef8495566bf66467a200a41d369c1043ae714c29fca7cbcbbb73d9257e7b"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceOrder.ts",
+      "sha256": "d69fd80f846798157e88bffde6ef7a91651b38b26255c0b62de550976c84e47b"
+    },
+    {
+      "path": "sdk/ontology/objects/SiteLogistics.ts",
+      "sha256": "f806250cbf6b961b59803ced6bcf449fbf08ba25acec232e9c871b2b16abaee5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
