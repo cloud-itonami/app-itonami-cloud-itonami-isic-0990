@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0990
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.miningservicescontractorcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0990")
+  (:iri-base "https://itonami.cloud/ns/mining-services-contractor-coordination#")
+
+  (class :mining-services-contractor-coordination/ServiceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-services-contractor-coordination/DomainGovernedArtifact])
+    (:primary-key :mining-services-contractor-coordination/entityId)
+    (:required [:mining-services-contractor-coordination/entityId :mining-services-contractor-coordination/orderCode :mining-services-contractor-coordination/operatorSiteId :mining-services-contractor-coordination/serviceCategory :mining-services-contractor-coordination/requestedStart :mining-services-contractor-coordination/requestedEnd :mining-services-contractor-coordination/verificationStatus])
+    (:invariant "No governor gate decision may approve an action classified as operator-exclusive; blockedReason must be populated for every blocked decision")
+    (:meaning "Invariant enforcer that hard-blocks any action touching operator-exclusive decisions (blasting, extraction, mine safety determinations, equi"))
+
+  (class :mining-services-contractor-coordination/CrewDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-services-contractor-coordination/DomainGovernedArtifact])
+    (:primary-key :mining-services-contractor-coordination/entityId)
+    (:required [:mining-services-contractor-coordination/entityId :mining-services-contractor-coordination/dispatchCode :mining-services-contractor-coordination/crewId :mining-services-contractor-coordination/scheduledStart :mining-services-contractor-coordination/scheduledEnd :mining-services-contractor-coordination/dispatchStatus :mining-services-contractor-coordination/crewCount])
+    (:invariant "SafetyIncident.escalatedToHuman must always be true; reviewStatus must never transition to resolved without a human reviewer identifier.")
+    (:meaning "Ensures all safety incidents are escalated to human review and never auto-resolved by the coordination robot."))
+
+  (class :mining-services-contractor-coordination/SiteLogistics
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-services-contractor-coordination/DomainGovernedArtifact])
+    (:primary-key :mining-services-contractor-coordination/entityId)
+    (:required [:mining-services-contractor-coordination/entityId :mining-services-contractor-coordination/logisticsCode :mining-services-contractor-coordination/transportMode :mining-services-contractor-coordination/originFacility :mining-services-contractor-coordination/destinationSite :mining-services-contractor-coordination/cargoWeightKg :mining-services-contractor-coordination/logisticsStatus])
+    (:invariant "GovernorGate records are append-only; decisionTime must be monotonically non-decreasing within a gate chain; overrideAttempted must be false")
+    (:meaning "Immutable audit record of every governor decision, supporting safety auditing and regulatory compliance for the contractor."))
+
+  (class :mining-services-contractor-coordination/SafetyIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-services-contractor-coordination/DomainGovernedArtifact])
+    (:primary-key :mining-services-contractor-coordination/entityId)
+    (:required [:mining-services-contractor-coordination/entityId :mining-services-contractor-coordination/incidentCode :mining-services-contractor-coordination/incidentType :mining-services-contractor-coordination/siteId :mining-services-contractor-coordination/reportedBy :mining-services-contractor-coordination/incidentTime :mining-services-contractor-coordination/escalatedToHuman])
+    (:invariant "CrewDispatch.dispatchStatus cannot be confirmed unless safetyBriefingComplete is true and the assigned CrewTeam.currentAvailability is true.")
+    (:meaning "Validates that crew dispatches respect team availability, certification levels, and safety briefing completion before confirmation."))
+
+  (class :mining-services-contractor-coordination/CrewTeam
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-services-contractor-coordination/DomainGovernedArtifact])
+    (:primary-key :mining-services-contractor-coordination/entityId)
+    (:required [:mining-services-contractor-coordination/entityId :mining-services-contractor-coordination/teamCode :mining-services-contractor-coordination/teamName :mining-services-contractor-coordination/certificationLevel :mining-services-contractor-coordination/maxPersonnel :mining-services-contractor-coordination/currentAvailability :mining-services-contractor-coordination/lastSafetyAudit])
+    (:invariant "CrewDispatch cannot be created for a ServiceOrder whose verificationStatus is not verified or whose governorApproved is not true.")
+    (:meaning "Ensures no crew dispatch is proposed for a service order that has not passed intake verification."))
+
+  (class :mining-services-contractor-coordination/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-services-contractor-coordination/DomainGovernedArtifact])
+    (:primary-key :mining-services-contractor-coordination/entityId)
+    (:required [:mining-services-contractor-coordination/entityId :mining-services-contractor-coordination/gateCode :mining-services-contractor-coordination/gateType :mining-services-contractor-coordination/decision :mining-services-contractor-coordination/blockedReason :mining-services-contractor-coordination/governorId :mining-services-contractor-coordination/decisionTime])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governor-gated decision point in the contractor coordination pipeline. Records whether an action was approved or blocked by the mining-services-governor, enforcing the contractor"))
+
+  (relation :mining-services-contractor-coordination/serviceOrderHasDispatch
+    (:from :mining-services-contractor-coordination/ServiceOrder)
+    (:to :mining-services-contractor-coordination/CrewDispatch)
+    (:foreign-key :mining-services-contractor-coordination/entityId))
+
+  (relation :mining-services-contractor-coordination/crewDispatchAssignedToTeam
+    (:from :mining-services-contractor-coordination/CrewDispatch)
+    (:to :mining-services-contractor-coordination/CrewTeam)
+    (:foreign-key :mining-services-contractor-coordination/entityId))
+
+  (relation :mining-services-contractor-coordination/serviceOrderRequiresLogistics
+    (:from :mining-services-contractor-coordination/ServiceOrder)
+    (:to :mining-services-contractor-coordination/SiteLogistics)
+    (:foreign-key :mining-services-contractor-coordination/entityId))
+
+  (relation :mining-services-contractor-coordination/siteLogisticsAtServiceSite
+    (:from :mining-services-contractor-coordination/SiteLogistics)
+    (:to :mining-services-contractor-coordination/ServiceOrder)
+    (:foreign-key :mining-services-contractor-coordination/entityId))
+
+  (relation :mining-services-contractor-coordination/safetyIncidentAtServiceOrder
+    (:from :mining-services-contractor-coordination/SafetyIncident)
+    (:to :mining-services-contractor-coordination/ServiceOrder)
+    (:foreign-key :mining-services-contractor-coordination/entityId))
+
+  (action :mining-services-contractor-coordination/intake-service-order
+    (:target :mining-services-contractor-coordination/ServiceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and verify a new contractor-side service order from an operator request. Validates scope against the contractor-not-operator boundary and sets initial verification status."))
+
+  (action :mining-services-contractor-coordination/schedule-crew-dispatch
+    (:target :mining-services-contractor-coordination/CrewDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a crew dispatch for a verified service order. Assigns a crew team, sets scheduling parameters, and triggers governor gate approval before confirmation."))
+
+  (action :mining-services-contractor-coordination/log-safety-incident
+    (:target :mining-services-contractor-coordination/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a safety incident at a contractor service site. Automatically escalates to human review — no automated resolution path exists for contractor-side incidents."))
+
+  (action :mining-services-contractor-coordination/approve-governor-gate
+    (:target :mining-services-contractor-coordination/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governor decision on a gated action. Enforces the hard block on operator-exclusive decisions (blasting, extraction, mine safety determinations) with no override path."))
+
+  (action :mining-services-contractor-coordination/register-crew-team
+    (:target :mining-services-contractor-coordination/CrewTeam)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new contractor crew team with certification details and availability status for dispatch scheduling."))
+
+  (action :mining-services-contractor-coordination/update-logistics-status
+    (:target :mining-services-contractor-coordination/SiteLogistics)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the status of an active logistics movement (transport, crew movement, or supply delivery) to reflect current tracking state."))
+
+)
