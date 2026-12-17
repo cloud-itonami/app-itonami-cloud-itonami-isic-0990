@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewDispatch } from './CrewDispatch.js';
-import type { SiteLogistics } from './SiteLogistics.js';
-import type { SafetyIncident } from './SafetyIncident.js';
+import type { Isic0990SchemeEntry } from './Isic0990SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceOrder {
+export namespace Isic0990Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorSiteId'
-    | 'orderCode'
-    | 'requestedEnd'
-    | 'requestedStart'
-    | 'serviceCategory'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly dispatches: CrewDispatch.ObjectSet;
-    readonly logisticsRecords: SiteLogistics.ObjectSet;
-    readonly serviceOrder: $SingleLinkAccessor<SiteLogistics>;
-    readonly serviceOrderRef5: $SingleLinkAccessor<SafetyIncident>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0990SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace ServiceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,33 +70,39 @@ export namespace ServiceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorSiteId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorSiteId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderCode'
+     *   display name: 'ReceiptId'
      */
-    readonly orderCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequestedEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedStart'
+     *   display name: 'RootCid'
      */
-    readonly requestedStart: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCategory'
+     *   display name: 'SchemeEntryId'
      */
-    readonly serviceCategory: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,41 +118,41 @@ export namespace ServiceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationStatus: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceOrder, ServiceOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0990Receipt, Isic0990Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceOrder.Props = keyof ServiceOrder.Props,
-  > = $Osdk.Instance<ServiceOrder, OPTIONS, K>;
+    K extends keyof Isic0990Receipt.Props = keyof Isic0990Receipt.Props,
+  > = $Osdk.Instance<Isic0990Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceOrder.Props = keyof ServiceOrder.Props,
+    K extends keyof Isic0990Receipt.Props = keyof Isic0990Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceOrder extends $ObjectTypeDefinition {
+export interface Isic0990Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0990Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceOrder.ObjectSet;
-    props: ServiceOrder.Props;
-    linksType: ServiceOrder.Links;
-    strictProps: ServiceOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceOrder';
-    description: 'A contractor-side service order received from a mine operator requesting support activities (ISIC-08 0990). Tracks intake, verification status, and scope boundaries.';
-    displayName: 'Service Order';
+    objectSet: Isic0990Receipt.ObjectSet;
+    props: Isic0990Receipt.Props;
+    linksType: Isic0990Receipt.Links;
+    strictProps: Isic0990Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0990Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0990.';
+    displayName: 'ISIC-0990 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -158,21 +160,24 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatches: $ObjectMetadata.Link<CrewDispatch, true>;
-      logisticsRecords: $ObjectMetadata.Link<SiteLogistics, true>;
-      serviceOrder: $ObjectMetadata.Link<SiteLogistics, false>;
-      serviceOrderRef5: $ObjectMetadata.Link<SafetyIncident, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0990SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,33 +205,39 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorSiteId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorSiteId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderCode'
+       *   display name: 'ReceiptId'
        */
-      orderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedStart'
+       *   display name: 'RootCid'
        */
-      requestedStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCategory'
+       *   display name: 'SchemeEntryId'
        */
-      serviceCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -248,25 +253,25 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'VerifiedAt'
        */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceOrder';
+    rid: 'ri.Isic0990Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceOrder = {
+export const Isic0990Receipt = {
   type: 'object',
-  apiName: 'ServiceOrder',
+  apiName: 'Isic0990Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceOrder',
+    rid: 'ri.Isic0990Receipt',
   },
-} satisfies ServiceOrder & { internalDoNotUseMetadata: { rid: string } } as ServiceOrder;
+} satisfies Isic0990Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0990Receipt;
