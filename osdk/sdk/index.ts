@@ -1,23 +1,16 @@
-export {
-  approveGovernorGate,
-  intakeServiceOrder,
-  logSafetyIncident,
-  registerCrewTeam,
-  scheduleCrewDispatch,
-  updateLogisticsStatus,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CrewDispatch,
-  CrewTeam,
-  GovernorGate,
-  SafetyIncident,
-  ServiceOrder,
-  SiteLogistics,
+  RepositoryAnchor,
+  Isic0990ConceptNode,
+  Isic0990CrosswalkEdge,
+  Isic0990Receipt,
+  Isic0990SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
